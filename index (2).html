@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জার্মান শব্দ অভিধান | AI Smart Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Bengali', sans-serif; 
+            background: #f8fafc; 
+        }
+        /* Article Color Coding */
+        .art-der { color: #2563eb; font-weight: bold; }
+        .art-die { color: #dc2626; font-weight: bold; }
+        .art-das { color: #16a34a; font-weight: bold; }
+
+        .voice-btn:active { transform: scale(0.85); }
+
+        /* Progress Bar Animation */
+        @keyframes shimmer {
+            0% { background-position: 1rem 0; }
+            100% { background-position: -1rem 0; }
+        }
+        .progress-striped {
+            background-image: linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);
+            background-size: 1rem 1rem;
+            animation: shimmer 1s linear infinite;
+        }
+
+        /* Image Specific Loader */
+        .img-loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0ea5e9;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <div class="max-w-3xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">জার্মান শব্দ অভিধান</h1>
+            <p class="text-slate-600">✨ AI চালিত স্মার্ট লার্নিং সিস্টেম</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="text" id="word" placeholder="যেমন: Museum, Katze, Laufen..." 
+                    class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:outline-none text-lg">
+                <button onclick="searchWord()" id="search-btn"
+                    class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-xl transition-all active:scale-95 disabled:opacity-50">
+                    খুঁজুন
+                </button>
+            </div>
+        </div>
+
+        <!-- Initial Loading State -->
+        <div id="loading" class="hidden max-w-md mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500"></div>
+                <div class="mb-6">
+                    <div class="w-16 h-16 bg-sky-50 rounded-full flex items-center justify-center mx-auto mb-4 relative">
+                        <div class="absolute inset-0 rounded-full border-4 border-sky-100 border-t-sky-500 animate-spin"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">AI বিশ্লেষণ করছে...</h3>
+                    <p class="text-slate-500 text-sm font-medium" id="loading-status">Connecting to Knowledge Base</p>
+                </div>
+                <!-- Progress Bar Simulation -->
+                <div class="relative pt-1 px-4">
+                    <div class="overflow-hidden h-2.5 mb-4 text-xs flex rounded-full bg-slate-100 border border-slate-200">
+                        <div id="progress-bar" style="width:10%" class="progress-striped shadow-none flex flex-col text-center whitespace-nowrap text
